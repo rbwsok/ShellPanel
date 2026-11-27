@@ -1,0 +1,22 @@
+object ShellFolderPanelBarForm: TShellFolderPanelBarForm
+  Left = 0
+  Top = 0
+  BorderIcons = []
+  BorderStyle = bsNone
+  Caption = 'ShellFolderPanelBarForm'
+  ClientHeight = 155
+  ClientWidth = 475
+  Color = clBtnFace
+  DoubleBuffered = True
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Scaled = False
+  ShowHint = True
+  OnMouseMove = FormMouseMove
+  OnMouseUp = FormMouseUp
+  OnPaint = FormPaint
+  TextHeight = 13
+end

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<Panels>
+	<Panel Name="first" Placement="right" IconWidth="24" IconHeight="24" BackgroundColor="#422600" SelectColor="#553C1A">	
+		<Item Type="open" File="Soft\stduviewer\STDUViewerApp.exe" DisplayName="STDUViewer" />
+<!--		<Item Type="open" File="C:\Program Files\Android\Android Studio\bin\studio64.exe" DisplayName="Android Studio" /> -->
+		<Item Type="open" File="Soft\MobaXterm\MobaXterm_Personal_25.3.exe" DisplayName="MobaXterm" />
+
+		<Item Type="open" File="c:\qt\Tools\QtCreator\bin\qtcreator.exe" DisplayName="QT Creator 14.0.2 (6.8)"/>
+
+		<Item Type="open" File="Items\Delphi 13.lnk" />
+		<Item Type="open" File="Items\Visual Studio Code.lnk" DisplayName="VisualStudio Code"/>
+		<Item Type="folder" Icon="Icons/OpenOffice.ico" DisplayName="LibreOffice">
+			<Item Type="open" File="Items\LibreOffice Calc.lnk" DisplayName="LibreOffice Calc" />
+			<Item Type="open" File="Items\LibreOffice Writer.lnk" DisplayName="LibreOffice Writer" />
+		</Item>	
+		<Item Type="open" File="Items\WinMerge.lnk" DisplayName="WinMerge" />
+		<Item Type="folder" Icon="Icons/sysfolder.ico" DisplayName="modbus">
+			<Item Type="open" File="Soft\modbus\Modbus Poll\MbPoll_v9.4.0_cracked.exe" DisplayName="Modbus Pool" />
+			<Item Type="open" File="Soft\modbus\Modbus Slave\MbSlave_v7.3.0_cracked.exe" DisplayName="Modbus Slave" />
+			<Item Type="open" File="soft\modbus\modrssim2\ModRSsim2_8.21.2.9.exe" DisplayName="ModRSim2 8.21.2.9" />
+		</Item>	
+		<Item Type="open" File="Items\Mozilla Thunderbird.lnk" />
+		<Item Type="open" File="Items\PuTTY.lnk" />
+		<Item Type="open" File="Items\Total Commander.lnk" />
+		<Item Type="open" File="Items\Visual Studio.lnk"/>
+		<Item Type="open" File="Items\Vivaldi.lnk" />
+		<Item Type="open" File="Items\Winamp.lnk" />
+		<Item Type="open" File="Items\Wireshark.lnk" />
+		<Item Type="open" File="soft\picpick\picpick.exe" DisplayName="PicPick" />
+		<Item Type="open" File="Items\Calculator.lnk" Icon="Icons/calc.ico" DisplayName="Calculator" />
+		<Item Type="open" File="soft\routerscan\RouterScan.exe" DisplayName="Router Scan" />
+
+		<Item Type="folder" Icon="Icons/sysfolder.ico" DisplayName="cam">
+			<Item Type="open" File="Soft\cam\gifcam.exe" />
+			<Item Type="open" File="Soft\cam\CamStudio-x64.exe" />
+		</Item>	
+		<Item Type="folder" Icon="Icons/sysfolder.ico" DisplayName="system">
+			<Item Type="open" File="Soft\OOSU10.exe" />
+			<Item Type="open" File="Soft\OOAPB.exe" />
+		</Item>	
+		<Item Type="folder" Icon="Icons/sysfolder.ico" DisplayName="system programs">
+			<Item Type="open" File="Soft\debugview\dbgview64.exe" />
+			<Item Type="open" File="Soft\winobj\Winobj64.exe" />
+			<Item Type="open" File="Soft\procexp\procexp64.exe" />
+			<Item Type="open" File="Soft\procmon\procmon64.exe" />
+			<Item Type="open" File="Soft\depends\depends.exe" />
+			<Item Type="open" File="Soft\autoruns\autoruns64.exe" />
+			<Item Type="open" File="Soft\autologon\autologon64.exe" />
+			<Item Type="open" File="Soft\winhex\winhex.exe" />
+			<Item Type="open" File="Soft\ooregeditor\OORegEdt.exe" />
+
+		</Item>	
+		<Item Type="open" File="virtmgmt.msc" Icon="Icons/hyper-v.ico" DisplayName="Hyper-V Manager"/>
+	</Panel>
+</Panels>
