@@ -14,6 +14,8 @@ type
     FItemType: TItemType;
     FFilename: String;
     FDisplayName: String;
+    FParams: String;
+    FDirectory: String;
     FIcon: TIcon;
     FX, FY: Integer;
     FSelected: Boolean;
@@ -27,6 +29,8 @@ type
 
     property ItemType: TItemType read FItemType write FItemType;
     property Filename: String read FFilename write FFilename;
+    property Params: String read FParams write FParams;
+    property Directory: String read FDirectory write FDirectory;
     property DisplayName: String read FDisplayName write FDisplayName;
     property Icon: TIcon read FIcon write FIcon;
     property X: Integer read FX write FX;
@@ -39,13 +43,13 @@ type
 
   TShellPanelBarExtension = class
   const
-    EDGE_OFFSET = 5; // отступ справа и слева
-    BETWEEN_OFFSET = 10; // расстояние между иконками
+    EDGE_OFFSET = 5; // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ
+    BETWEEN_OFFSET = 10; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   private
     FForm: TForm;
 
     FPanelName: String;
-    FPanelPlacement: TPanelPlacement; // расположение - слева, справа, сверху, снизу
+    FPanelPlacement: TPanelPlacement; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ - пїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ
     FPanelBackgroundColor, FPanelSelectionColor: TColor;
 
     FPanelWidth: Integer;
@@ -107,8 +111,19 @@ begin
 end;
 
 procedure TPanelItem.Execute;
+var
+  LParams: PChar;
+  LDirectory: PChar;
 begin
-  ShellExecute(0, 'open', PChar(FFilename), nil, nil, SW_SHOW)
+  LParams := nil;
+  if not FParams.IsEmpty then
+    LParams := PChar(FParams);
+
+  LDirectory := nil;
+  if not FDirectory.IsEmpty then
+    LDirectory := PChar(FDirectory);
+
+  ShellExecute(0, 'open', PChar(FFilename), LParams, LDirectory, SW_SHOW)
 end;
 
 { TShellPanelBarExtension }
@@ -155,11 +170,11 @@ begin
       begin
         for i := 0 to LCount - 1 do
         begin
-          // Справа налево
+          // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
           FItems[i].X := FForm.Width - ((LCount - i) * (IconWidth + BETWEEN_OFFSET));
           FItems[i].Y := EDGE_OFFSET + 1;
 
-          // Если папки поддерживаются и для горизонтальной панели:
+          // пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ:
           if FItems[i].ItemType = itFolder then
           begin
             LSubCount := FItems[i].Items.Count;
@@ -184,7 +199,7 @@ begin
   FForm.BorderIcons := [];
   //FForm.DoubleBuffered := True;
 
-  // Перехватываем оконную процедуру формы для получения сообщений от Shell
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ Shell
   FOldFormWndProc := FForm.WindowProc;
   FForm.WindowProc := FormWndProc;
 end;
@@ -290,6 +305,9 @@ function TShellPanelBarExtension.LoadXML(const AFilename, AFilepath: String): Bo
     LItem.DisplayName := TXMLHelper.GetStringAttribute(LItemNode, 'DisplayName', '');
     if LItem.DisplayName = '' then
       LItem.DisplayName := ExtractFileNameEx(LItem.Filename, False);
+
+    LItem.FParams := TXMLHelper.GetStringAttribute(LItemNode, 'Params', '');
+    LItem.FDirectory := TXMLHelper.GetStringAttribute(LItemNode, 'Directory', '');
   end;
 
   procedure GetFolderItem(AFolderItem: TPanelItem; AFolderNode: Variant);
@@ -473,7 +491,7 @@ begin
 
   LBarData.rc := Screen.MonitorFromWindow(FForm.Handle).BoundsRect;
 
-  // Запрашиваем доступное место и резервируем его
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ
   SHAppBarMessage(ABM_QUERYPOS, LBarData);
 
   case LBarData.uEdge of
@@ -510,7 +528,7 @@ begin
   LSmallIcon := 0;
   LResHandle := 0;
 
-  // Извлекаем только ОДНУ нужную пару иконок (индекс AIconIndex, количество = 1)
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅ AIconIndex, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ = 1)
   if ExtractIconEx(PChar(AFullFileName), AIconIndex, LLargeIcon, LSmallIcon, 1) > 0 then
   begin
     if LFindSmallIcon then
@@ -518,7 +536,7 @@ begin
       if LSmallIcon <> 0 then
       begin
         LResHandle := LSmallIcon;
-        LSmallIcon := 0; // обнуляем, чтобы не уничтожить ниже
+        LSmallIcon := 0; // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
       end
       else if LLargeIcon <> 0 then
       begin
@@ -540,14 +558,14 @@ begin
       end;
     end;
 
-    // Уничтожаем оставшуюся неиспользованную иконку из пары
+    // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅ
     if LSmallIcon <> 0 then
       DestroyIcon(LSmallIcon);
     if LLargeIcon <> 0 then
       DestroyIcon(LLargeIcon);
   end;
 
-  // Если не удалось извлечь по индексу — пробуем извлечь иконку с 0 индексом
+  // пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ 0 пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   if LResHandle = 0 then
     LResHandle := ExtractIcon(HInstance, PChar(AFullFileName), 0);
 
@@ -564,23 +582,23 @@ begin
   Result := False;
   AFileName := '';
 
-  // Используем Succeeded вместо строгого = S_OK и стандартный IPersistFile из Winapi.ActiveX
+  // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ Succeeded пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ = S_OK пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ IPersistFile пїЅпїЅ Winapi.ActiveX
   if Succeeded(CoCreateInstance(CLSID_ShellLink, nil, CLSCTX_INPROC_SERVER, IShellLinkW, LShellLink)) then
   begin
     if Supports(LShellLink, IPersistFile, LPersistFile) then
     begin
       if Succeeded(LPersistFile.Load(PChar(ALinkFileName), STGM_READ)) then
       begin
-        // SLR_NO_UI: не показывать диалог поиска
-        // SLR_NOUPDATE: не пытаться обновлять сам .lnk файл на диске (ускоряет работу и избегает проблем с правами)
-        // $00010000: таймаут 1 мс на поиск цели
+        // SLR_NO_UI: пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
+        // SLR_NOUPDATE: пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ .lnk пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
+        // $00010000: пїЅпїЅпїЅпїЅпїЅпїЅпїЅ 1 пїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
         LShellLink.Resolve(AParentWnd, SLR_NO_UI or SLR_NOUPDATE or $00010000);
 
-        // Вызываем GetPath даже если Resolve вернул ошибку — это позволит получить путь даже из "битого" ярлыка
+        // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ GetPath пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ Resolve пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅ "пїЅпїЅпїЅпїЅпїЅпїЅ" пїЅпїЅпїЅпїЅпїЅпїЅ
         LBuffer[0] := #0;
         if Succeeded(LShellLink.GetPath(@LBuffer[0], Length(LBuffer), LFindData, SLGP_UNCPRIORITY)) then
         begin
-          AFileName := LBuffer; // Delphi сам корректно конвертирует null-terminated массив в string
+          AFileName := LBuffer; // Delphi пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ null-terminated пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ string
           Result := AFileName <> '';
         end;
       end;
@@ -612,22 +630,22 @@ begin
       begin
         case Message.WParam of
           ABN_POSCHANGED:
-            // Изменилась панель задач Windows или другой AppBar — пересчитываем нашу позицию
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ Windows пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ AppBar пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             UpdateAppBarPos;
 
           ABN_FULLSCREENAPP:
-            // Открыто или закрыто полноэкранное приложение (игра, видео)
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ)
             if Boolean(Message.LParam) then
-              // Прячем панель на задний план, чтобы не перекрывала игру
+              // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
               SetWindowPos(FForm.Handle, HWND_BOTTOM, 0, 0, 0, 0,
                 SWP_NOMOVE or SWP_NOSIZE or SWP_NOACTIVATE)
             else
-              // Возвращаем панель поверх обычных окон
+              // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ
               SetWindowPos(FForm.Handle, HWND_TOPMOST, 0, 0, 0, 0,
                 SWP_NOMOVE or SWP_NOSIZE or SWP_NOACTIVATE);
 
           ABN_STATECHANGE:
-            // Изменился режим автоскрытия панели задач Windows
+            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ Windows
             UpdateAppBarPos;
         end;
       end;
