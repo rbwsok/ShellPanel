@@ -1,5 +1,5 @@
 1 VERSIONINFO 
-FILEVERSION 1,1,0,212
+FILEVERSION 1,1,0,217
 PRODUCTVERSION 1,0,0,0
 FILEFLAGSMASK 0x3FL
 FILEFLAGS 0x00L
@@ -13,7 +13,7 @@ FILESUBTYPE 0x0L
   {
    VALUE "CompanyName", "\0"
    VALUE "FileDescription", "Shell Panel\0"
-   VALUE "FileVersion", "1.1.0.212\0"
+   VALUE "FileVersion", "1.1.0.217\0"
    VALUE "InternalName", "ShellPanel\0"
    VALUE "OriginalFilename", "ShellPanel.exe\0"
    VALUE "LegalCopyright", "Konstantin Pevtsov\0"
